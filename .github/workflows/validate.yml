@@ -14,8 +14,8 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: |
-          node --check assets/js/app.js
-          node --check assets/js/tool-page.js
+          node --input-type=module --check < assets/js/app.js
+          node --input-type=module --check < assets/js/tool-page.js
       - name: Check required files
         run: |
           test -s index.html
