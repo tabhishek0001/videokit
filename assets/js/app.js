@@ -177,3 +177,11 @@ const dropzone = $('dropzone');
 ['dragleave','drop'].forEach((name) => dropzone.addEventListener(name, (event) => { event.preventDefault(); dropzone.classList.remove('dragover'); }));
 dropzone.addEventListener('drop', (event) => addFiles(event.dataTransfer.files));
 window.addEventListener('beforeunload', () => { if (state.outputUrl) URL.revokeObjectURL(state.outputUrl); });
+
+// Dedicated SEO pages open the matching workspace panel immediately.
+const initialTool = document.body.dataset.tool;
+const initialPane = initialTool === 'extract-audio' || initialTool === 'remove-audio' ? 'audio' : initialTool;
+if (initialPane) {
+  const tab = document.querySelector(`.tool-tab[data-tool="${initialPane}"]`);
+  if (tab) tab.click();
+}
