@@ -13,11 +13,17 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
-        run: node --check assets/js/app.js
+        run: |
+          node --check assets/js/app.js
+          node --check assets/js/tool-page.js
       - name: Check required files
         run: |
           test -s index.html
+          test -s workspace.html
           test -s assets/css/app.css
           test -s assets/js/app.js
+          test -s assets/js/tool-page.js
           test -s PRODUCT-SPEC.md
           test -s tests/TEST-PLAN.md
+      - name: Validate SEO page contract
+        run: node tests/seo-contract.test.js
