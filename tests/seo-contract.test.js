@@ -7,7 +7,7 @@ for (const slug of pages) {
   const file = path.join(root, slug, 'index.html');
   if (!fs.existsSync(file)) throw new Error('Missing page: ' + slug);
   const html = fs.readFileSync(file, 'utf8');
-  const title = (html.match(/<title>(.*?)<\\/title>/i) || [])[1];
+  const title = html.split('<title>')[1]?.split('</title>')[0];
   const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/i) || [])[1];
   if (!title || seenTitles.has(title)) throw new Error('Missing or duplicate title: ' + slug);
   seenTitles.add(title);
