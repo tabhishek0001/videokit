@@ -12,6 +12,13 @@ A browser-first video utility suite. Trim, merge, convert, resize and extract au
 - Preview and download the processed result.
 - Add files by browsing or drag-and-drop; reorder and remove files.
 
+## Interface and accessibility
+
+- Light theme by default, with a persistent dark-mode toggle on the homepage and all dedicated tool pages.
+- Student Calculator visual direction: DM Sans and Space Grotesk typography, violet accent, restrained surfaces and responsive mobile-first spacing.
+- Theme preference is stored locally in the browser; no account or server-side preference is required.
+- Reduced-motion preferences are respected.
+
 ## Run locally
 
 Serve this directory over HTTP or HTTPS (for example, with the VS Code Live Server extension or `python -m http.server`) and open it in a recent browser. The FFmpeg WebAssembly engine is loaded from jsDelivr on the first processing action, so an internet connection is required.
