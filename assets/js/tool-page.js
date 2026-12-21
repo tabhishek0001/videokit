@@ -1,0 +1,2 @@
+const mount=document.getElementById('toolWorkspace');
+(async()=>{try{const r=await fetch('../workspace.html',{credentials:'same-origin'});if(!r.ok)throw new Error('Workspace unavailable');mount.innerHTML=await r.text();await import('./app.js');}catch(e){mount.innerHTML='<div class="panel p-4" role="alert">The editor could not load. <a href="../">Open the VideoKit main workspace</a>.</div>';console.error(e);}})();
