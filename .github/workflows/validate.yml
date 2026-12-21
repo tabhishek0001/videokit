@@ -16,6 +16,7 @@ jobs:
         run: |
           node --input-type=module --check < assets/js/app.js
           node --input-type=module --check < assets/js/tool-page.js
+          node --check assets/js/theme.js
       - name: Check required files
         run: |
           test -s index.html
@@ -23,6 +24,7 @@ jobs:
           test -s assets/css/app.css
           test -s assets/js/app.js
           test -s assets/js/tool-page.js
+          test -s assets/js/theme.js
           test -s PRODUCT-SPEC.md
           test -s tests/TEST-PLAN.md
       - name: Validate SEO page contract
