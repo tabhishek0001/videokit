@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>try{if(localStorage.getItem("videokit-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#111827">
   <meta name="description" content="Trim, merge, convert, resize and extract audio from videos in your browser with VideoKit.">
   <title>VideoKit — Free Online Video Tools That Run in Your Browser</title>
@@ -18,7 +20,7 @@
 <header class="topbar">
   <nav class="container-xl navbar navbar-expand py-3">
     <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-white" href="./"><span class="brand-mark"><i class="fa-solid fa-film"></i></span> VideoKit</a>
-    <span class="ms-auto privacy-label"><i class="fa-solid fa-shield-halved me-1"></i> Files stay on your device</span>
+    <button class="theme-toggle ms-auto me-3" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button><button class="theme-toggle ms-auto me-3" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button><span class="privacy-label"><i class="fa-solid fa-shield-halved me-1"></i> Files stay on your device</span>
   </nav>
 </header>
 <main class="container-xl py-4 py-lg-5">
@@ -134,5 +136,6 @@
   <footer class="text-center small text-secondary py-4">VideoKit · Free browser-based video tools</footer>
 </main>
 <script src="assets/js/app.js" type="module"></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>
